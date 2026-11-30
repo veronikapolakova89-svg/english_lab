@@ -1,0 +1,135 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Lab</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#202923;font:16px system-ui}main{max-width:900px;margin:auto;padding:24px}h1{font-size:38px;margin:8px 0}small{color:#68736a}nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}button,input,select{font:inherit;border:1px solid #d6dcd5;border-radius:12px;padding:12px;background:white;color:inherit}button{cursor:pointer}button.active,button.primary{background:#244d3d;color:white;border-color:#244d3d}article{background:white;border:1px solid #e1e4dc;border-radius:22px;padding:24px;margin:16px 0}input{width:100%;margin:12px 0}h2{font-size:30px;overflow-wrap:anywhere}.good{color:#18734b}.bad{color:#b83232}.stats{display:flex;gap:12px;flex-wrap:wrap}.stats span{background:#e7ebe3;padding:12px;border-radius:12px}#feedback{min-height:48px;white-space:pre-wrap}button:disabled{opacity:.5}p{line-height:1.6}</style><main><small>PERSONAL ENGLISH STUDIO · A1–A2</small><h1>English Lab</h1><p>Твой английский, шаг за шагом.</p><div class="stats" id="stats"></div><nav id="nav"></nav><article><div id="controls"></div><small id="meta"></small><h2 id="prompt"></h2><p id="hint"></p><div id="answerArea"><input id="answer" placeholder="Твой ответ" autocomplete="off"><button class="primary" id="check">Проверить</button></div><p id="feedback" aria-live="polite"></p><div id="actions"></div></article><article id="extra"></article><small>Прогресс сохраняется в этом браузере, если разрешено локальное хранилище. Речь распознаётся средствами браузера, а не фонетическим экспертом.</small></main><script>
+const raw=`will|буду;будешь;будет
+work|работать;работа
+study|учиться;изучать
+language|язык
+store|магазин
+yesterday|вчера
+tomorrow|завтра
+cry|плакать
+spend|тратить
+spent|потратила;потратил;потратил деньги;потратила деньги
+buy|покупать;купить
+said|сказал;сказала
+give|давать;дать
+speed dating|быстрые свидания;быстрые знакомства
+alone|одна;один;в одиночестве
+talk|говорить;разговаривать
+speak|говорить
+courage|смелость
+fun|веселье
+definitely|точно;определенно
+already|уже
+know|знать
+anyone|кто угодно;любой
+heart|сердце
+hurt|болеть;причинять боль
+anytime soon|в ближайшее время
+no matter what|неважно что;что бы ни
+hairdresser|парикмахер
+wake up|просыпаться;проснуться
+slept|спала;спал
+a lot|много
+tired|уставший;уставшая
+busy|занятый;занятая;насыщенный
+hundred|сто
+thousand|тысяча
+rubles|рубли;рублей
+quarter|четверть;15 минут;пятнадцать минут
+half|половина;30 минут;тридцать минут
+hour|час
+late|поздно;опаздывать
+train|поезд
+done|сделано;сделанный;сделала;сделал
+still|все еще;всё ещё
+lesson|урок
+sick|больной;больная;нездоровый
+about|о;об;насчет;примерно
+worried|обеспокоенный;обеспокоенная
+stomach ache|боль в животе
+toothache|зубная боль
+headache|головная боль
+exhausted|измученный;измученная
+ take|брать
+how|как;сколько
+what|что;какой
+where|где;куда
+who|кто
+why|почему
+when|когда
+think|думать
+need|нуждаться;нужно
+aunt|тетя;тётя
+uncle|дядя
+cousin|двоюродный брат;двоюродная сестра
+child|ребенок;ребёнок
+children|дети
+headphones|наушники
+seafood|морепродукты
+beautiful|красивый;красивая
+map|карта
+sea|море
+hungry|голодный;голодная
+cap|кепка
+glasses|очки
+pull-ups|подтягивания
+push-ups|отжимания
+meeting|встреча
+choose|выбирать
+expensive|дорогой
+cheap|дешевый;дешёвый
+key ring|брелок
+mug|кружка
+plate|тарелка
+hair clip|заколка
+read|читать
+eat|есть
+prefer|предпочитать
+price|цена
+holiday|отпуск;праздник
+whine|ныть
+painkillers|обезболивающие
+hairbrush|расческа;расчёска
+receipt|чек
+lipstick|помада
+tourist|турист
+country|страна
+remember|помнить
+repeat|повторять
+spell|произносить по буквам;писать по буквам
+answer|ответ;отвечать
+single|не в отношениях;неженатый;незамужняя
+married|женатый;замужняя
+occupation|профессия;работа
+marital status|семейное положение
+healthy|полезный;здоровый
+fruit|фрукты;фрукт
+because|потому что
+during|в течение
+want|хотеть
+rice|рис
+fish|рыба
+breakfast|завтрак
+usually|обычно
+vegetables|овощи
+cucumber|огурец
+onion|лук
+mushrooms|грибы
+anything else|что-нибудь еще;что-нибудь ещё
+here you are|вот пожалуйста;вот, пожалуйста
+I got it|я поняла;я понял
+I'm worried about you|я переживаю за тебя
+I've done my homework|я выполнила домашнее задание;я сделал домашнее задание;я сделала домашнее задание
+What time is it?|который час;сколько времени
+I woke up tired|я проснулась уставшей;я проснулся уставшим
+I don't care|мне все равно;мне всё равно
+free day|выходной;свободный день
+on business|в командировке;по делам
+on holiday|в отпуске
+how much is it?|сколько это стоит
+I will go|я пойду
+I want to go|я хочу пойти
+I'm not going to|я не собираюсь`;
+const vocab=raw.split('\n').map(x=>{let [en,ru]=x.trim().split('|');return {en,ru}});const grammar=[['I ___ English every day. (study)','study','Present Simple: привычки. I/you/we/they + глагол.'],['She ___ English every day. (study)','studies','He/she/it: окончание -s/-es; study → studies.'],['I ___ like coffee. (отрицание)','don’t;do not;don\'t','I/you/we/they + do not + глагол.'],['___ she work here?','does','Вопрос: Does + she + глагол без -s.'],['I ___ a lot yesterday. (sleep)','slept','Past Simple: sleep → slept.'],['I ___ to the hairdresser’s yesterday. (go)','went','Past Simple: go → went.'],['I ___ to cry yesterday. (want)','wanted','Правильный глагол: want + ed.'],['Tomorrow I will ___ to a bar. (go)','go','После will — глагол без to.'],['I want ___ go home.','to','Want + to + глагол.'],['I will buy ___ alcohol. (артикль или —)','—;-;нет;no article','Alcohol здесь неисчисляемое, артикль не нужен.'],['I had ___ busy day.','a','Единственное число исчисляемого существительного: a day.'],['It is ___ umbrella.','an','An перед гласным звуком.'],['He ___ a car. (have)','has','He/she/it + has.'],['What time ___ it?','is','Вопрос с be: What time is it?'],['4:40 — It’s twenty ___ five.','to','To — сколько минут осталось до следующего часа.'],['2:25 — It’s twenty-five ___ two.','past','Past — сколько минут прошло после часа.'],['10:30 — It’s ___ past ten.','half','Half — 30 минут.'],['6:15 — It’s a ___ past six.','quarter','Quarter — 15 минут.'],['I’ve ___ my homework. (do)','done','Present Perfect: have + третья форма. Do/did/done.'],['I’m worried ___ you.','about','Worried about — переживать за кого-то.'],['I’m not ___ to give my heart anytime soon.','going','Be going to + глагол — намерение.'],['These ___ my books.','are','These — множественное число, используем are.'],['I ___ happy yesterday. (be, отрицание)','wasn’t;was not;wasn\'t','I was not → I wasn’t.'],['I went ___ the hairdresser’s.','to','Go to — направление.'],['I spent money ___ the hairdresser’s.','at','At — место.']];
+const speech=['Today I slept a lot, so I woke up tired.','I wasn’t happy and wanted to cry.','But yesterday I had a busy day.','I studied the English language and went to the hairdresser’s.','I spent two thousand eight hundred rubles at the hairdresser’s.','Tomorrow I will go to a bar for speed dating.','I will speak English with people.','I already know that I will buy alcohol for courage and fun.','But I will definitely come home alone.','No matter what anyone wants, I’m not going to give my heart anytime soon.','What time is your train?','It’s a quarter past five.','Anna, do we still have a lesson tomorrow?','I know you’re sick, and I’m worried about you.','I’ve done my homework.'];const pron=[['language','/ˈlæŋɡwɪdʒ/'],['courage','/ˈkʌrɪdʒ/'],['hundred','/ˈhʌndrəd/'],['rubles','/ˈruːbəlz/'],['heart','/hɑːt/'],['soon','/suːn/'],['slept','/slept/'],['spent','/spent/'],['studied','/ˈstʌdid/'],['hairdresser','/ˈheədresə/'],['definitely','/ˈdefɪnətli/'],['anyone','/ˈeniwʌn/'],['quarter','/ˈkwɔːtə/'],['hour','/aʊə/'],['done','/dʌn/'],['about','/əˈbaʊt/']];
+let state={ok:0,bad:0,errors:{}};try{state=JSON.parse(localStorage.getItem('englishLabV1'))||state}catch(e){};let mode='Vocabulary',direction='en',index=0,current,checked=false,queue=[];const $=x=>document.getElementById(x);const modes=['Vocabulary','Grammar','Speaking','Pronunciation','Mistakes'];function save(){try{localStorage.setItem('englishLabV1',JSON.stringify(state))}catch(e){}$('stats').textContent='';for(let t of [`${vocab.length} слов и фраз`,`${state.ok} верно`,`${state.bad} ошибок`,`${Object.keys(state.errors).length} на повторение`]){let s=document.createElement('span');s.textContent=t;$('stats').append(s)}}function norm(s){return s.toLowerCase().replace(/ё/g,'е').replace(/[’‘]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim()}function items(){if(mode==='Vocabulary')return vocab.map((v,i)=>({id:'v'+direction+i,p:direction==='en'?v.en:v.ru.split(';')[0],a:direction==='en'?v.ru:v.en,voice:v.en,h:direction==='en'?'Переведи на русский':'Переведи на английский'}));if(mode==='Grammar')return grammar.map((g,i)=>({id:'g'+i,p:g[0],a:g[1],h:'Вставь пропущенное слово',rule:g[2]}));if(mode==='Speaking')return speech.map((p,i)=>({id:'s'+i,p,a:p,voice:p,h:'Прочитай вслух',oral:true}));if(mode==='Pronunciation')return pron.map((v,i)=>({id:'p'+i,p:v[0],a:v[0],voice:v[0],h:v[1],oral:true}));return Object.values(state.errors).map(e=>e.item)}function start(){queue=items();index=0;render()}function btn(parent,label,fn,cls=''){let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;parent.append(b);return b}function render(){save();$('nav').replaceChildren();modes.forEach(m=>btn($('nav'),m,()=>{mode=m;start()},m===mode?'active':''));$('controls').replaceChildren();if(mode==='Vocabulary'){btn($('controls'),'EN → RU',()=>{direction='en';start()},direction==='en'?'active':'');btn($('controls'),'RU → EN',()=>{direction='ru';start()},direction==='ru'?'active':'')}current=queue[index];checked=false;$('answer').value='';$('feedback').textContent='';$('feedback').className='';$('actions').replaceChildren();$('extra').replaceChildren();$('meta').textContent=current?`${mode} · ${index+1} / ${queue.length}`:mode;$('prompt').textContent=current?current.p:'Пока нет ошибок для повторения';$('hint').textContent=current?current.h:'';$('answerArea').style.display=current&&!current.oral?'block':'none';$('check').disabled=false;if(current){if(current.voice)btn($('actions'),'🔊 Прослушать',()=>say(current.voice));if(current.oral){btn($('actions'),'🎙 Проверить речь',listen,'primary');btn($('actions'),'Самопроверка: верно',()=>grade(true,'Самооценка'));btn($('actions'),'Нужно повторить',()=>grade(false,'Самооценка'))}btn($('actions'),'Показать ответ',()=>grade(false,'Ответ открыт'));btn($('actions'),'Следующее →',()=>{index=(index+1)%queue.length;render()});btn($('actions'),'Перемешать',()=>{queue.sort(()=>Math.random()-.5);index=0;render()})}let title=document.createElement('h3');title.textContent=mode==='Mistakes'?'История ошибок':mode==='Grammar'?'Правила':'Материалы';$('extra').append(title);if(mode==='Mistakes'){for(let e of Object.values(state.errors)){let p=document.createElement('p');p.textContent=`${e.item.p} → ${e.item.a} · ошибок: ${e.count}`;$('extra').append(p)}}else if(mode==='Grammar'){for(let g of grammar){let d=document.createElement('details'),s=document.createElement('summary');s.textContent=g[0];d.append(s,document.createTextNode(g[2]));$('extra').append(d)}}else{let p=document.createElement('p');p.textContent='Слова и фразы из твоих занятий. В режиме речи результат означает совпадение распознанного текста, а не точность отдельных звуков.';$('extra').append(p)}}function grade(ok,msg){if(checked||!current)return;checked=true;$('check').disabled=true;if(ok){state.ok++;delete state.errors[current.id]}else{state.bad++;state.errors[current.id]={item:current,count:(state.errors[current.id]?.count||0)+1}}$('feedback').className=ok?'good':'bad';$('feedback').textContent=(ok?'✓ Верно':'✗ На повторение')+(msg?' · '+msg:'')+'\nОтвет: '+current.a.split(';').join(' / ')+(current.rule?'\n'+current.rule:'');save()}$('check').onclick=()=>{let a=$('answer').value;if(!a.trim())return;grade(current.a.split(';').some(x=>norm(x)===norm(a)),a)};$('answer').onkeydown=e=>{if(e.key==='Enter')$('check').click()};function say(t){if(!window.speechSynthesis){$('feedback').textContent='Озвучивание недоступно в этом браузере.';return}let u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$('feedback').textContent='Распознавание недоступно. Используй озвучку и самопроверку.';return}let item=current,r=new R();r.lang='en-GB';r.interimResults=false;r.onresult=e=>{if(current!==item)return;let t=e.results[0][0].transcript;let clean=s=>norm(s).replace(/[^a-z0-9 ]/g,'').replace(/\b2800\b/g,'two thousand eight hundred');grade(clean(t)===clean(item.a),'Распознано: '+t)};r.onerror=e=>{$('feedback').textContent='Не удалось распознать речь: '+e.error+'. Проверь разрешение микрофона или используй самопроверку.'};try{r.start();$('feedback').textContent='Слушаю…'}catch(e){$('feedback').textContent='Микрофон недоступен.'}}start();</script></html>
